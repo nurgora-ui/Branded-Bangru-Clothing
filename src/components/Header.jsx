@@ -24,7 +24,7 @@ export function Header() {
   const { isInWishlist } = useWishlist();
 
   return (
-    <header className="sticky top-0 z-50 bg-white border-b border-black/5">
+    <header className="sticky top-0 z-50 bg-white border-b border-charcoal/5">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-20">
           <div className="flex items-center gap-4">
@@ -37,8 +37,8 @@ export function Header() {
                 key={l.name}
                 to={l.to}
                 className={cn(
-                  "text-gray-600 hover:text-black transition-colors",
-                  location.pathname === l.to ? "text-black font-semibold" : ""
+                  "text-charcoal/80 hover:text-charcoal transition-colors",
+                  location.pathname === l.to ? "text-charcoal font-semibold" : ""
                 )}
               >
                 {l.name}
@@ -47,11 +47,11 @@ export function Header() {
           </nav>
 
           <div className="flex items-center gap-5">
-            <button className="text-gray-600 hover:text-black transition-colors relative" onClick={() => setSearchOpen(true)}>
+            <button className="text-charcoal/80 hover:text-charcoal transition-colors relative" onClick={() => setSearchOpen(true)}>
               <Search className="w-5 h-5" />
               <span className="sr-only">Search</span>
             </button>
-            <Link to="/wishlist" className="relative text-gray-600 hover:text-black transition-colors">
+            <Link to="/wishlist" className="relative text-charcoal/80 hover:text-charcoal transition-colors">
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" className="w-5 h-5" strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}>
                 <path d="M4 31a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
                 <path d="M16 31V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v26" />
@@ -59,16 +59,16 @@ export function Header() {
               </svg>
               <span className="sr-only">Wishlist</span>
             </Link>
-            <Link to="/cart" className="relative text-gray-600 hover:text-black transition-colors group">
+            <Link to="/cart" className="relative text-charcoal/80 hover:text-charcoal transition-colors group">
               <ShoppingBag className="w-5 h-5" />
               {itemCount > 0 && (
-                <span className="absolute -top-1 -right-1 bg-black text-white text-[10px] font-bold rounded-full w-5 h-5 flex items-center justify-center group-hover:bg-gray-800 transition-colors">
+                <span className="absolute -top-1 -right-1 bg-charcoal text-white text-[10px] font-bold rounded-full w-5 h-5 flex items-center justify-center group-hover:bg-taupe transition-colors">
                   {itemCount}
                 </span>
               )}
               <span className="sr-only">Cart</span>
             </Link>
-            <button className="md:hidden p-2 text-gray-600 hover:text-black transition-colors" onClick={() => setMenuOpen(true)}>
+            <button className="md:hidden p-2 text-charcoal/80 hover:text-charcoal transition-colors" onClick={() => setMenuOpen(true)}>
               <Menu className="w-5 h-5" />
               <span className="sr-only">Menu</span>
             </button>
@@ -79,13 +79,13 @@ export function Header() {
           <div className="flex justify-end pt-2">
             {user ? (
               <div className="flex items-center gap-3">
-                <span className="text-sm text-gray-600">{user.name || user.email}</span>
+                <span className="text-sm text-charcoal/80">{user.name || user.email}</span>
                 <button onClick={signOut} className="text-sm text-red-600 hover:text-red-800 underline">Sign out</button>
               </div>
             ) : (
               <div className="flex items-center gap-3">
-                <Link to="/login" className="text-sm text-gray-600 hover:text-black transition-colors">Sign in</Link>
-                <Link to="/signup" className="text-sm text-black border border-black px-3 py-1.5 rounded hover:bg-black hover:text-white transition-colors">Create account</Link>
+                <Link to="/login" className="text-sm text-charcoal/80 hover:text-charcoal transition-colors">Sign in</Link>
+                <Link to="/signup" className="text-sm text-charcoal border border-charcoal px-3 py-1.5 rounded hover:bg-charcoal hover:text-white transition-colors">Create account</Link>
               </div>
             )}
           </div>
@@ -93,31 +93,31 @@ export function Header() {
       </div>
 
       {menuOpen && (
-        <div className="bg-white border-b border-black/5">
+        <div className="bg-white border-b border-charcoal/5">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
             <div className="flex flex-col md:flex-row gap-6 items-start md:items-center">
               <nav className="flex flex-col gap-2 md:flex-row md:gap-8">
-                <p className="text-xs font-bold uppercase text-gray-400 tracking-wider mb-3 md:mb-0 hidden md:block">Collections</p>
+                <p className="text-xs font-bold uppercase text-charcoal/50 tracking-wider mb-3 md:mb-0 hidden md:block">Collections</p>
                 {links.map((l) => (
-                  <Link key={l.name} to={l.to} className="text-sm text-gray-600 hover:text-black transition-colors md:py-0 py-2">
+                  <Link key={l.name} to={l.to} className="text-sm text-charcoal/80 hover:text-charcoal transition-colors md:py-0 py-2">
                     {l.name}
                   </Link>
                 ))}
               </nav>
               <div className="flex flex-col gap-3 w-full md:w-auto md:ml-auto pt-4 md:pt-0">
-                <button className="w-full md:w-auto text-left py-2 text-sm text-gray-600 hover:text-black" onClick={() => setSearchOpen(true)}>
+                <button className="w-full md:w-auto text-left py-2 text-sm text-charcoal/80 hover:text-charcoal" onClick={() => setSearchOpen(true)}>
                   <Search className="w-4 h-4 mr-2" /> Search
                 </button>
-                <div className="border-t border-black/10 pt-3 flex flex-col gap-2">
+                <div className="border-t border-charcoal/10 pt-3 flex flex-col gap-2">
                   {user ? (
                     <>
-                      <p className="text-sm text-black text-truncate max-w-xs">{user.email}</p>
+                      <p className="text-sm text-charcoal text-truncate max-w-xs">{user.email}</p>
                       <button onClick={signOut} className="text-sm text-red-600 hover:text-red-800 underline">Sign out</button>
                     </>
                   ) : (
                     <>
-                      <Link to="/login" className="text-sm text-gray-600 hover:text-black">Sign in</Link>
-                      <Link to="/signup" className="text-sm text-gray-600 hover:text-black">Create account</Link>
+                      <Link to="/login" className="text-sm text-charcoal/80 hover:text-charcoal">Sign in</Link>
+                      <Link to="/signup" className="text-sm text-charcoal/80 hover:text-charcoal">Create account</Link>
                     </>
                   )}
                 </div>
@@ -127,22 +127,22 @@ export function Header() {
         </div>
       )}
 
-      {searchOpen && (
+        {searchOpen && (
         <div className="fixed inset-0 z-[60] bg-white">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-            <button onClick={() => setSearchOpen(false)} className="absolute right-4 top-4 p-2 text-gray-400 hover:text-black">
+            <button onClick={() => setSearchOpen(false)} className="absolute right-4 top-4 p-2 text-charcoal/50 hover:text-charcoal">
               <X className="w-6 h-6" />
               <span className="sr-only">Close search</span>
             </button>
             <div className="relative max-w-md mx-auto mb-8">
-              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}>
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-charcoal/50" strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}>
                 <circle cx="11" cy="11" r="8"></circle>
                 <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
               </svg>
               <input
                 type="text"
                 placeholder="Search products..."
-                className="w-full pl-10 pr-4 py-4 border border-gray-200 rounded-lg focus:border-black focus:ring-2 focus:ring-black outline-none text-lg"
+                className="w-full pl-10 pr-4 py-4 border border-stone rounded-lg focus:border-charcoal focus:ring-2 focus:ring-charcoal outline-none text-lg"
               />
             </div>
           </div>

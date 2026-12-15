@@ -19,20 +19,20 @@ export default function Collection({ gender: propGender }) {
   return (
     <div className="min-h-screen px-4 py-12">
       <div className="max-w-7xl mx-auto">
-        <nav className="mb-12 flex items-center gap-2 text-sm text-gray-600">
-          <Link to="/shop" className="hover:text-black">Shop</Link>
-          <span className="mx-1 text-gray-300">/</span>
-          <span className="text-black">{info.title}</span>
+        <nav className="mb-12 flex items-center gap-2 text-sm text-charcoal/80">
+          <Link to="/shop" className="hover:text-charcoal">Shop</Link>
+          <span className="mx-1 text-charcoal/50">/</span>
+          <span className="text-charcoal">{info.title}</span>
         </nav>
 
         <div className="text-center mb-16">
-          <h1 className="text-5xl font-bold text-black mb-4 tracking-tight">{info.title}</h1>
-          <p className="text-gray-600 text-lg">{info.subtitle}</p>
+          <h1 className="text-5xl font-bold text-charcoal mb-4 tracking-tight">{info.title}</h1>
+          <p className="text-charcoal/80 text-lg">{info.subtitle}</p>
         </div>
 
         {list.length === 0 ? (
           <div className="text-center py-24">
-            <p className="text-gray-600 text-lg">No products available in this collection.</p>
+            <p className="text-charcoal/80 text-lg">No products available in this collection.</p>
             <Button asChild><Link to="/shop" className="px-10 py-3">Browse all products</Link></Button>
           </div>
         ) : (

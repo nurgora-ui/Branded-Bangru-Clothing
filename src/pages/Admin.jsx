@@ -19,10 +19,10 @@ export default function Admin() {
 
   if (!user || user.email !== ADMIN_EMAIL) {
     return (
-      <div className="min-h-screen flex items-center justify-center px-4 bg-gray-50">
-        <div className="max-w-md w-full bg-white rounded-3xl border border-gray-200 p-10 shadow-sm text-center">
-          <h2 className="text-2xl font-bold text-black mb-4">Admin access required</h2>
-          <p className="text-gray-600 mb-8">Sign in as an administrator to manage the store.</p>
+      <div className="min-h-screen flex items-center justify-center px-4 bg-ivory">
+        <div className="max-w-md w-full bg-white rounded-3xl border border-stone p-10 shadow-sm text-center">
+          <h2 className="text-2xl font-bold text-charcoal mb-4">Admin access required</h2>
+          <p className="text-charcoal/80 mb-8">Sign in as an administrator to manage the store.</p>
           <Button asChild as={Link} to="/login" className="w-full py-4">Sign in</Button>
         </div>
       </div>
@@ -30,22 +30,22 @@ export default function Admin() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      <header className="bg-white border-b border-gray-200 sticky top-0 z-20">
+    <div className="min-h-screen bg-ivory">
+      <header className="bg-white border-b border-stone sticky top-0 z-20">
         <div className="max-w-7xl mx-auto px-4 py-6 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <span className="text-xl font-bold tracking-tight">Branded Bangru Clothing</span>
-            <span className="text-gray-600 font-medium text-sm tracking-wide uppercase">Bangru Admin</span>
+            <span className="text-charcoal/80 font-medium text-sm tracking-wide uppercase">Bangru Admin</span>
           </div>
           <div className="flex items-center gap-4">
-            <span className="text-sm text-gray-600 hidden sm:block">{user.email}</span>
+            <span className="text-sm text-charcoal/80 hidden sm:block">{user.email}</span>
             <Button variant="ghost" onClick={() => signOut().then(() => navigate("/"))} className="text-sm px-6">Sign out</Button>
           </div>
         </div>
       </header>
 
       <div className="max-w-7xl mx-auto px-4 py-12">
-        <nav className="flex gap-3 mb-12 border-b border-gray-200 pb-8 overflow-x-auto">
+        <nav className="flex gap-3 mb-12 border-b border-stone pb-8 overflow-x-auto">
           {[
             { key: "dashboard", label: "Dashboard", icon: <TrendingUp className="w-4 h-4" /> },
             { key: "products", label: "Products", icon: <ShoppingBag className="w-4 h-4" /> },
@@ -57,7 +57,7 @@ export default function Admin() {
               key={t.key}
               onClick={() => setTab(t.key)}
               className={`flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-xl transition-colors ${
-                tab === t.key ? "bg-black text-white" : "text-gray-600 hover:bg-gray-100"
+                tab === t.key ? "bg-charcoal text-white" : "text-charcoal/80 hover:bg-taupe/10"
               }`}
             >
               {t.icon} {t.label}
@@ -84,27 +84,27 @@ export default function Admin() {
                 </Button>
               }
             />
-            <div className="rounded-2xl border border-gray-200 bg-white overflow-x-auto">
+            <div className="rounded-2xl border border-stone bg-white overflow-x-auto">
               <table className="w-full text-left">
-              <thead className="bg-gray-50">
+              <thead className="bg-ivory">
                 <tr>
-                  <th className="px-6 py-4 text-xs font-bold text-gray-500 uppercase">Image</th>
-                  <th className="px-6 py-4 text-xs font-bold text-gray-500 uppercase">Name</th>
-                  <th className="px-6 py-4 text-xs font-bold text-gray-500 uppercase">Category</th>
-                  <th className="px-6 py-4 text-xs font-bold text-gray-500 uppercase text-right">Price</th>
-                  <th className="px-6 py-4 text-xs font-bold text-gray-500 uppercase text-right">Stock</th>
-                  <th className="px-6 py-4 text-xs font-bold text-gray-500 uppercase text-right">Actions</th>
+                  <th className="px-6 py-4 text-xs font-bold text-charcoal/50 uppercase">Image</th>
+                  <th className="px-6 py-4 text-xs font-bold text-charcoal/50 uppercase">Name</th>
+                  <th className="px-6 py-4 text-xs font-bold text-charcoal/50 uppercase">Category</th>
+                  <th className="px-6 py-4 text-xs font-bold text-charcoal/50 uppercase text-right">Price</th>
+                  <th className="px-6 py-4 text-xs font-bold text-charcoal/50 uppercase text-right">Stock</th>
+                  <th className="px-6 py-4 text-xs font-bold text-charcoal/50 uppercase text-right">Actions</th>
                 </tr>
               </thead>
               <tbody>
                 {products.map((p) => (
-                  <tr key={p.id} className="border-b border-gray-100 hover:bg-gray-50 transition-colors">
+                  <tr key={p.id} className="border-b border-stone hover:bg-taupe/10 transition-colors">
                     <td className="px-6 py-4">
-                      <div className="w-12 h-12 rounded-lg bg-gray-100 flex items-center justify-center text-xs font-medium">IMG</div>
+                      <div className="w-12 h-12 rounded-lg bg-ivory flex items-center justify-center text-xs font-medium">IMG</div>
                     </td>
-                    <td className="px-6 py-4 text-sm font-medium text-black">{p.name}</td>
-                    <td className="px-6 py-4 text-sm text-gray-600 capitalize">{p.category}</td>
-                    <td className="px-6 py-4 text-sm text-right font-medium text-black">{formatPrice(p.price)}</td>
+                    <td className="px-6 py-4 text-sm font-medium text-charcoal">{p.name}</td>
+                    <td className="px-6 py-4 text-sm text-charcoal/80 capitalize">{p.category}</td>
+                    <td className="px-6 py-4 text-sm text-right font-medium text-charcoal">{formatPrice(p.price)}</td>
                     <td className="px-6 py-4 text-sm text-right">{p.stock}</td>
                     <td className="px-6 py-4 text-sm text-right">
                       <Button variant="ghost" size="sm" onClick={() => alert(`Edit ${p.name}`)} className="mr-3">Edit</Button>
@@ -140,12 +140,12 @@ export default function Admin() {
 
 function StatCard({ title, value, icon }) {
   return (
-    <div className="p-8 rounded-2xl border border-gray-200 bg-white">
+    <div className="p-8 rounded-2xl border border-stone bg-white">
       <div className="flex items-center justify-between mb-4">
-        <p className="text-sm font-bold text-gray-500">{title}</p>
-        <div className="w-10 h-10 rounded-xl bg-gray-100 flex items-center justify-center text-gray-600">{icon}</div>
+        <p className="text-sm font-bold text-charcoal/50">{title}</p>
+        <div className="w-10 h-10 rounded-xl bg-ivory flex items-center justify-center text-charcoal/80">{icon}</div>
       </div>
-      <p className="text-2xl font-bold text-black">{value}</p>
+      <p className="text-2xl font-bold text-charcoal">{value}</p>
     </div>
   );
 }
