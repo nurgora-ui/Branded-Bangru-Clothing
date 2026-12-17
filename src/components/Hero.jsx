@@ -7,7 +7,7 @@ export function Hero() {
         <div className="absolute inset-0 bg-gradient-to-b from-charcoal/90 to-charcoal/40"></div>
       </div>
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <span className="inline-block px-5 py-2 text-[10px] font-bold tracking-[0.3em] text-charcoal/50 uppercase mb-8 border border-white/20 rounded-full bg-charcoal/50 backdrop-blur-sm">New Season • Drop 01</span>
+        <span className="inline-block px-5 py-2 text-[10px] font-bold tracking-[0.3em] text-white uppercase mb-8 border border-white/20 rounded-full bg-charcoal/50 backdrop-blur-sm">NEW SEASON · DROP 01</span>
         <h1 className="text-6xl md:text-8xl font-black leading-none mb-8 text-white tracking-tight text-balance">
           Wear Your Style. Own Every Day.
         </h1>

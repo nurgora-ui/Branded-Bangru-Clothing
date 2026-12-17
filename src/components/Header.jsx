@@ -21,7 +21,7 @@ export function Header() {
   const location = useLocation();
   const { user, signOut } = useAuth();
   const { itemCount } = useCart();
-  const { isInWishlist } = useWishlist();
+  const { ids: wishlistIds } = useWishlist();
 
   return (
     <header className="sticky top-0 z-50 bg-white border-b border-charcoal/5">
@@ -51,12 +51,17 @@ export function Header() {
               <Search className="w-5 h-5" />
               <span className="sr-only">Search</span>
             </button>
-            <Link to="/wishlist" className="relative text-charcoal/80 hover:text-charcoal transition-colors">
+            <Link to="/wishlist" className="relative text-charcoal/80 hover:text-charcoal transition-colors group">
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" className="w-5 h-5" strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}>
                 <path d="M4 31a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
                 <path d="M16 31V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v26" />
                 <path d="M8.5 10.5a2 2 0 1 1 4 0v26a2 2 0 0 1-2 2z" />
               </svg>
+              {wishlistIds.length > 0 && (
+                <span className="absolute -top-1 -right-1 bg-charcoal text-white text-[10px] font-bold rounded-full w-5 h-5 flex items-center justify-center group-hover:bg-taupe transition-colors">
+                  {wishlistIds.length}
+                </span>
+              )}
               <span className="sr-only">Wishlist</span>
             </Link>
             <Link to="/cart" className="relative text-charcoal/80 hover:text-charcoal transition-colors group">
@@ -85,7 +90,7 @@ export function Header() {
             ) : (
               <div className="flex items-center gap-3">
                 <Link to="/login" className="text-sm text-charcoal/80 hover:text-charcoal transition-colors">Sign in</Link>
-                <Link to="/signup" className="text-sm text-charcoal border border-charcoal px-3 py-1.5 rounded hover:bg-charcoal hover:text-white transition-colors">Create account</Link>
+                <Link to="/signup" className="text-sm text-charcoal border border-transparent px-3 py-1.5 rounded hover:border-charcoal hover:bg-charcoal hover:text-white transition-colors">Create account</Link>
               </div>
             )}
           </div>

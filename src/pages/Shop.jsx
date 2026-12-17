@@ -1,4 +1,4 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { ProductCard } from "../components/ProductCard";
 import { Button } from "../components/Button";
 import { X, Filter, SlidersHorizontal } from "lucide-react";
@@ -19,6 +19,11 @@ export default function Shop() {
   const [color, setColor] = useState(searchParams.get("color") || "");
   const [sort, setSort] = useState(searchParams.get("sort") || "default");
   const [filtersOpen, setFiltersOpen] = useState(false);
+
+  const categoryParam = searchParams.get("category") || "";
+  useEffect(() => {
+    setCategory(categoryParam);
+  }, [categoryParam]);
 
   const filtered = useMemo(() => {
     let list = products.filter((p) => {

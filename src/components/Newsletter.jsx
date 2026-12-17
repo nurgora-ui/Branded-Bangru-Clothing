@@ -35,7 +35,7 @@ export function Newsletter() {
             type="email"
             placeholder="Enter your email"
             required
-            className="flex-1 px-6 py-4 rounded-full border border-stone bg-transparent text-white focus:outline-none focus:ring-2 focus:ring-white placeholder-white/60"
+            className="flex-1 px-6 py-4 rounded-full border border-stone bg-transparent text-white hover:border-white transition-colors focus:outline-none focus:ring-2 focus:ring-white placeholder-white/60"
           />
           <button className="bg-white text-charcoal px-10 py-4 rounded-full font-semibold hover:bg-taupe/10 transition-colors whitespace-nowrap">Subscribe</button>
         </form>

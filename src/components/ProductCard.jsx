@@ -40,8 +40,8 @@ export function ProductCard({ product, imageFit }) {
         {isNew && <span className="absolute top-4 left-4 bg-charcoal text-white text-[10px] font-bold px-2.5 py-1 uppercase tracking-wider">New</span>}
         {isBest && <span className="absolute top-4 left-14 bg-charcoal text-white text-[10px] font-bold px-2.5 py-1 uppercase tracking-wider">Best Seller</span>}
         {onSale && <span className="absolute top-4 right-4 bg-taupe text-white text-[10px] font-bold px-2.5 py-1 uppercase tracking-wider">Sale</span>}
-        <button onClick={(e) => { e.stopPropagation(); toggle(product.id); }} className="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/90 backdrop-blur flex items-center justify-center hover:bg-white transition-all shadow-sm">
-          <Heart className="w-5 h-5 fill-current" fill={isInWishlist(product.id) ? "charcoal" : "charcoal/60"} />
+        <button onClick={(e) => { e.stopPropagation(); toggle(product.id); }} className="group/heart absolute top-4 right-4 w-10 h-10 rounded-full bg-white/90 backdrop-blur flex items-center justify-center hover:bg-white transition-all shadow-sm">
+          <Heart className="w-5 h-5 group-hover/heart:fill-charcoal transition-colors" fill={isInWishlist(product.id) ? "#20211F" : "none"} stroke="#20211F" />
         </button>
       </div>
       <div className="p-6">

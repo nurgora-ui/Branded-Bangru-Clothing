@@ -1,8 +1,10 @@
+import { Link } from "react-router-dom";
+
 export default function About() {
   return (
-    <div className="min-h-screen px-4 py-12">
+    <div className="min-h-screen px-4 pt-8 pb-12">
       <div className="max-w-3xl mx-auto">
-        <nav className="mb-16 text-sm text-charcoal/80">
+        <nav className="mb-6 text-sm text-charcoal/80">
           <a href="/" className="hover:text-charcoal">Home</a>
           <span className="mx-1 text-charcoal/50">/</span>
           <span className="text-charcoal">About Us</span>
@@ -26,18 +28,18 @@ export default function About() {
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {[
-              "T-Shirts",
-              "Shirts",
-              "Hoodies",
-              "Jeans",
-              "Joggers & Pants",
-              "Jackets",
-              "Shorts",
-              "Fashion Accessories",
+              { name: "T-Shirts", slug: "t-shirts" },
+              { name: "Shirts", slug: "shirts" },
+              { name: "Hoodies", slug: "hoodies" },
+              { name: "Jeans", slug: "jeans" },
+              { name: "Joggers & Pants", slug: "joggers" },
+              { name: "Jackets", slug: "jackets" },
+              { name: "Shorts", slug: "shorts" },
+              { name: "Fashion Accessories", slug: "accessories" },
             ].map((item, i) => (
-              <div key={i} className="p-6 rounded-2xl border border-stone bg-white flex flex-col items-center text-center hover:shadow-xl hover:border-charcoal transition-all duration-300">
-                <span className="text-charcoal font-semibold text-lg mb-2">{item}</span>
-              </div>
+              <Link key={i} to={`/shop?category=${item.slug}`} className="block p-6 rounded-2xl border border-stone bg-white flex flex-col items-center text-center hover:shadow-xl hover:border-charcoal hover:-translate-y-1 transition-all duration-300">
+                <span className="text-charcoal font-semibold text-lg mb-2">{item.name}</span>
+              </Link>
             ))}
           </div>
         </div>
