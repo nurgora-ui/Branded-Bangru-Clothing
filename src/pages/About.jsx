@@ -71,7 +71,7 @@ export default function About() {
               Hanuman Nagar, Narwana,<br />
               Haryana – 126116, India.
             </p>
-            <p className="text-charcoal/80 mt-4">Phone: +91 70270 00753</p>
+            <p className="text-charcoal/80 mt-4">Phone: +91 97296 93487</p>
           </div>
         </div>
 

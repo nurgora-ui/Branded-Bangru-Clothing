@@ -12,7 +12,7 @@ export function Hero() {
           Wear Your Style. Own Every Day.
         </h1>
         <p className="text-lg md:text-xl text-white/80 max-w-2xl mx-auto mb-10 leading-relaxed">
-          Discover premium everyday essentials for men, women and unisex. Made for comfort, designed for your everyday style.
+          Discover premium everyday essentials exclusively for men. Made for comfort, designed for your everyday style.
         </p>
         <div className="flex flex-col sm:flex-row items-center justify-center gap-5">
           <Link to="/shop" className="bg-white text-charcoal px-10 py-4 rounded-full font-semibold hover:bg-taupe/10 transition-colors group relative overflow-hidden">

@@ -32,8 +32,8 @@ export function Footer() {
           <div>
             <p className="text-xs font-bold uppercase text-white/70 tracking-wider mb-6">Support</p>
             <ul className="space-y-4 text-sm text-white/80">
-              <li><a href="mailto:support@brandedbangruclothing.com" className="hover:text-white transition-colors flex items-center gap-2"><Mail className="w-4 h-4" /> support@brandedbangruclothing.com</a></li>
-              <li><a href="tel:+917027000753" className="hover:text-white transition-colors flex items-center gap-2"><Phone className="w-4 h-4" /> +91 70270 00753</a></li>
+              <li><a href="mailto:nurgora786@gmail.com" className="hover:text-white transition-colors flex items-center gap-2"><Mail className="w-4 h-4" /> nurgora786@gmail.com</a></li>
+              <li><a href="tel:+919729693487" className="hover:text-white transition-colors flex items-center gap-2"><Phone className="w-4 h-4" /> +91 97296 93487</a></li>
               <li className="flex items-center gap-2"><Clock className="w-4 h-4" /> <span className="text-white/80">10:00 AM - 9:00 PM</span></li>
             </ul>
           </div>
