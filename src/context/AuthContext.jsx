@@ -1,36 +1,93 @@
-import { createContext, useContext, useState, useCallback, useRef } from "react";
+import { createContext, useContext, useState, useCallback, useEffect, useRef } from "react";
 import { supabase } from "../lib/supabase";
 
 export const AuthContext = createContext(null);
 
 export function AuthProvider({ children }) {
-  const [user, setUser] = useState(() => {
-    const saved = localStorage.getItem("bb_user");
-    return saved ? JSON.parse(saved) : null;
-  });
-  const [loading, setLoading] = useState(false);
-
-  const signUp = async (email, password, name) => {
-    setLoading(true);
-    await new Promise((r) => setTimeout(r, 400));
-    const account = { id: "local_" + Date.now(), email, name };
-    localStorage.setItem("bb_user", JSON.stringify(account));
-    setUser(account);
-    setLoading(false);
-    return { user: account, error: null };
-  };
-
-  const signIn = async (email, password) => {
-    setLoading(true);
-    await new Promise((r) => setTimeout(r, 400));
-    const account = { id: "local_" + Date.now(), email, name: email.split("@")[0] };
-    localStorage.setItem("bb_user", JSON.stringify(account));
-    setUser(account);
-    setLoading(false);
-    return { user: account, error: null };
-  };
-
+  const [user, setUser] = useState(null);
+  const [loading, setLoading] = useState(true);
   const googleReturnHandled = useRef(false);
+
+  useEffect(() => {
+    const { data: { subscription } } = supabase.auth.onAuthStateChange(async (event, session) => {
+      if (event === "SIGNED_IN" || event === "TOKEN_REFRESHED") {
+        if (session?.user) {
+          const account = {
+            id: session.user.id,
+            email: session.user.email,
+            name: session.user.user_metadata?.full_name || session.user.user_metadata?.name || (session.user.email || "").split("@")[0],
+            avatar: session.user.user_metadata?.avatar_url,
+          };
+          localStorage.setItem("bb_user", JSON.stringify(account));
+          setUser(account);
+        }
+      } else if (event === "SIGNED_OUT") {
+        localStorage.removeItem("bb_user");
+        setUser(null);
+      } else if (event === "INITIAL_SESSION" || event === "INITIALIZING") {
+        if (session?.user) {
+          const account = {
+            id: session.user.id,
+            email: session.user.email,
+            name: session.user.user_metadata?.full_name || session.user.user_metadata?.name || (session.user.email || "").split("@")[0],
+            avatar: session.user.user_metadata?.avatar_url,
+          };
+          localStorage.setItem("bb_user", JSON.stringify(account));
+          setUser(account);
+        }
+        setLoading(false);
+      }
+    });
+
+    return () => subscription.unsubscribe();
+  }, []);
+
+  const signUp = useCallback(async (email, password, name) => {
+    setLoading(true);
+    const { data, error } = await supabase.auth.signUp({
+      email,
+      password,
+      options: {
+        data: { full_name: name },
+      },
+    });
+
+    if (error) {
+      setLoading(false);
+      return { error, user: null };
+    }
+
+    if (data.user) {
+      try {
+        await supabase
+          .from("profiles")
+          .insert({
+            id: data.user.id,
+            full_name: name,
+            email: data.user.email,
+          });
+      } catch (profileErr) {
+        console.error("Profile insert error:", profileErr);
+      }
+    }
+
+    setLoading(false);
+    return { user: data.user, error: null };
+  }, []);
+
+  const signIn = useCallback(async (email, password) => {
+    setLoading(true);
+    const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+    setLoading(false);
+    return { user: data?.user ?? null, error };
+  }, []);
+
+  const signOut = useCallback(async () => {
+    await supabase.auth.signOut().catch(() => {});
+    localStorage.removeItem("bb_user");
+    setUser(null);
+    setLoading(false);
+  }, []);
 
   const signInWithGoogle = useCallback(async () => {
     if (!supabase) {
@@ -74,12 +131,6 @@ export function AuthProvider({ children }) {
     }
     return false;
   }, []);
-
-  const signOut = async () => {
-    if (supabase) await supabase.auth.signOut().catch(() => {});
-    localStorage.removeItem("bb_user");
-    setUser(null);
-  };
 
   return (
     <AuthContext.Provider value={{ user, loading, signUp, signIn, signOut, isAuthenticated: !!user, signInWithGoogle, handleGoogleReturn }}>

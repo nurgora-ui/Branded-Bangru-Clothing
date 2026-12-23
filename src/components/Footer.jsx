@@ -18,7 +18,7 @@ export function Footer() {
           <div>
             <Logo size="md" className="mb-6 block" />
             <p className="text-white/80 text-sm leading-relaxed max-w-xs">
-              Wear Your Style. Own Your Everyday. Premium casual clothing for men, women and unisex.
+              Wear Your Style. Own Your Everyday. Premium casual clothing exclusively for men.
             </p>
           </div>
           <div>

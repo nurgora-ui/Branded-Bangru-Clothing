@@ -1,7 +1,6 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { Button } from "../components/Button";
-import { GoogleButton } from "../components/GoogleButton";
 import { useAuth } from "../context/AuthContext";
 import { Mail, Lock, User } from "lucide-react";
 
@@ -10,8 +9,7 @@ export default function Login() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
-  const [googleLoading, setGoogleLoading] = useState(false);
-  const { signIn, signInWithGoogle, handleGoogleReturn } = useAuth();
+  const { signIn } = useAuth();
   const navigate = useNavigate();
 
   const handleSubmit = async (e) => {
@@ -23,50 +21,6 @@ export default function Login() {
     if (err) setError(err.message || "Login failed");
     else if (user) navigate("/");
   };
-
-  const handleGoogleSignIn = async () => {
-    setError("");
-    setGoogleLoading(true);
-    const { error: err } = await signInWithGoogle();
-    if (err) {
-      setGoogleLoading(false);
-      setError(err.message || "Google sign-in failed.");
-    }
-  };
-
-  useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    const startedAt = Number(sessionStorage.getItem("bb_google_return_at") || 0);
-    const freshReturn = startedAt > 0 && Date.now() - startedAt < 120000;
-    if (!freshReturn && !params.has("error")) return;
-    if (params.has("error")) {
-      sessionStorage.removeItem("bb_google_return_at");
-      setError(decodeURIComponent(params.get("error_description") || params.get("error") || "Google sign-in failed."));
-      return;
-    }
-    if (!freshReturn) {
-      sessionStorage.removeItem("bb_google_return_at");
-      return;
-    }
-    let active = true;
-    (async () => {
-      try {
-        const ok = await handleGoogleReturn();
-        if (!active) return;
-        sessionStorage.removeItem("bb_google_return_at");
-        if (ok) navigate("/");
-        else setError("Google sign-in was cancelled or could not be completed. Please try again.");
-      } catch (e) {
-        if (active) {
-          sessionStorage.removeItem("bb_google_return_at");
-          setError(e.message || "Google sign-in failed.");
-        }
-      }
-    })();
-    return () => {
-      active = false;
-    };
-  }, [handleGoogleReturn, navigate]);
 
   return (
     <div className="min-h-screen flex items-center justify-center px-4 bg-ivory">
@@ -108,16 +62,6 @@ export default function Login() {
             {loading ? "Signing in..." : "Sign in"}
           </Button>
         </form>
-        <div className="mt-6">
-          <div className="flex items-center gap-4">
-            <div className="h-px flex-1 bg-stone" />
-            <span className="text-xs font-bold uppercase tracking-wider text-charcoal/50">OR</span>
-            <div className="h-px flex-1 bg-stone" />
-          </div>
-          <div className="mt-4">
-            <GoogleButton onClick={handleGoogleSignIn} loading={googleLoading} />
-          </div>
-        </div>
         <p className="mt-6 text-center text-sm text-charcoal/80">
           Don't have an account?{" "}
           <Link to="/signup" className="font-bold text-charcoal hover:underline transition-colors">Create account</Link>
